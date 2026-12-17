@@ -1,0 +1,249 @@
+-- SECOND CHANCE HUB | ULTIMATE EDITION
+-- Rayfield Interface | Delta Mobile
+
+local Rayfield = loadstring(game:HttpGet(
+    "https://sirius.menu/rayfield"
+))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "SECOND CHANCE HUB",
+    LoadingTitle = "SECOND CHANCE",
+    LoadingSubtitle = "Ultimate Edition",
+    ConfigurationSaving = {
+        Enabled = false
+    },
+    KeySystem = false
+})
+
+local Scripts = {
+    {
+        name = "Touch Fling VIP 6.9",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Touch-Fling.lua/main/Touch-Fling.lu"
+    },
+    {
+        name = "SCP-096 R6 script",
+        url = "https://pastefy.app/M25RnnGm/raw"
+    },
+    {
+        name = "SECOND CHANCE UNIVERSAL",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Reposici-namiento-despu-s-de-muerte-sin-verificaci-n-/main/Sin%20verificaci%C3%B3n"
+    },
+    {
+        name = "SECOND CHANCE UNIVERSAL v2",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Reposici-namiento-despu-s-de-muerte-con-verificacion-/main/Con%20verificaci%C3%B3n"
+    },
+
+    -- SECOND CHANCE 50% LOCAL
+    {
+        name = "sin verificación -50%-",
+        tab = "Universal",
+
+        run = function()
+            local Players = game:GetService("Players")
+            local player = Players.LocalPlayer
+
+            local deathCFrame
+            local busy = false
+
+            local function setupCharacter(character)
+                local humanoid =
+                    character:WaitForChild("Humanoid")
+
+                local root =
+                    character:WaitForChild("HumanoidRootPart", 10)
+
+                if not root then return end
+
+                humanoid.Died:Connect(function()
+                    if busy then return end
+                    busy = true
+
+                    deathCFrame = root.CFrame
+
+                    task.spawn(function()
+                        local newCharacter =
+                            player.CharacterAdded:Wait()
+
+                        local newHumanoid =
+                            newCharacter:WaitForChild("Humanoid", 10)
+
+                        local newRoot =
+                            newCharacter:WaitForChild(
+                                "HumanoidRootPart", 10
+                            )
+
+                        if newHumanoid and newRoot then
+                            if deathCFrame then
+                                newCharacter:PivotTo(
+                                    deathCFrame +
+                                    Vector3.new(0, 3, 0)
+                                )
+                            end
+
+                            newRoot.AssemblyLinearVelocity =
+                                Vector3.zero
+
+                            newRoot.AssemblyAngularVelocity =
+                                Vector3.zero
+
+                            if newHumanoid.Health > 0 then
+                                newHumanoid.Health =
+                                    newHumanoid.MaxHealth * 0.5
+                            end
+                        end
+
+                        busy = false
+                    end)
+                end)
+            end
+
+            if player.Character then
+                task.spawn(setupCharacter, player.Character)
+            end
+
+            player.CharacterAdded:Connect(setupCharacter)
+        end
+    },
+
+    {
+        name = "FTAP",
+        url = "https://raw.githubusercontent.com/BlizTBr/scripts/refs/heads/main/FTAP.lua"
+    },
+    {
+        name = "Doors",
+        url = "https://raw.githubusercontent.com/therealcookiemonsterof1966/AbysallContinued/main/Games/Doors/Main.luau"
+    },
+    {
+        name = "GAZER FE Animation Editor",
+        url = "https://rawscripts.net/raw/Universal-Script-GAZER-FE-ANIMATION-EDITOR-54459"
+    },
+    {
+        name = "Invincible Characters Animations",
+        url = "https://raw.githubusercontent.com/giobolqv1/invincible-characters-animations-by-GioBolqv1-/refs/heads/main/universal.lua"
+    },
+    {
+        name = "God Mode",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/God-mode/main/God%20mode"
+    },
+    {
+        name = "Aimbot GUI",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Aimbot-script-/refs/heads/main/Aimbot"
+    },
+    {
+        name = "Funky Friday Auto Play External",
+        url = "https://raw.githubusercontent.com/VeztWare/Vezt/refs/heads/main/FridayNightPartying.lua"
+    },
+    {
+        name = "Blade Ball Dev Private",
+        url = nil
+    },
+    {
+        name = "Funky Friday Auto Play Propio",
+        url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Funky-friday-/main/Funky%20friday%20auto%20play"
+    },
+
+    -- NUEVO PACK R15 + EMOTES V2
+    {
+        name = "Pack R15 + emote v2",
+        url = "https://scriptblox.com/raw/Universal-Script-Vexro-Emote-Player-V5-40K-Emotes-Keyless-223228"
+    }
+}
+
+local function ExecuteScript(scriptData)
+    local success, result = pcall(function()
+        if scriptData.run then
+            return scriptData.run()
+        end
+
+        if not scriptData.url then
+            error("Este script necesita su código independiente.")
+        end
+
+        local source = game:HttpGet(scriptData.url)
+
+        assert(
+            type(source) == "string" and #source > 0,
+            "Código vacío"
+        )
+
+        local fn = loadstring(source)
+
+        assert(fn, "No se pudo compilar el código")
+
+        return fn()
+    end)
+
+    Rayfield:Notify({
+        Title = scriptData.name,
+        Content = success and "Ejecutado." or
+            ("Error: " .. tostring(result)),
+        Duration = 6
+    })
+end
+
+local UniversalTab = Window:CreateTab(
+    "Universal",
+    4483362458
+)
+
+local GamesTab = Window:CreateTab(
+    "Games",
+    4483362458
+)
+
+local TSBTab = Window:CreateTab(
+    "The Strongest Battlegrounds",
+    4483362458
+)
+
+for i, scriptData in ipairs(Scripts) do
+    local tab =
+        (scriptData.tab == "Universal" or i <= 10)
+        and UniversalTab
+        or GamesTab
+
+    tab:CreateButton({
+        Name = string.format(
+            "%02d | %s",
+            i,
+            scriptData.name
+        ),
+
+        Callback = function()
+            ExecuteScript(scriptData)
+        end
+    })
+end
+
+-- THE STRONGEST BATTLEGROUNDS
+
+local TSB_Scripts = {
+    {
+        name = "Kittyware",
+        url = "https://scriptblox.com/raw/The-Strongest-Battlegrounds-Relia-138974"
+    },
+    {
+        name = "tsb aimbot",
+        url = "https://scriptblox.com/raw/The-Strongest-Battlegrounds-Tsb-Op-Silent-And-LockOn-44541"
+    }
+}
+
+for i, scriptData in ipairs(TSB_Scripts) do
+    TSBTab:CreateButton({
+        Name = string.format(
+            "%02d | %s",
+            14 + i,
+            scriptData.name
+        ),
+
+        Callback = function()
+            ExecuteScript(scriptData)
+        end
+    })
+end
+
+Rayfield:Notify({
+    Title = "SECOND CHANCE HUB",
+    Content = "Interfaz cargada.",
+    Duration = 5
+})
